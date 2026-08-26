@@ -1,0 +1,26 @@
+/* Responsive layer: mobile-first safeguards shared by the portfolio snapshot. */
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: hidden; }
+body { max-width: 100%; overflow-x: hidden; }
+img, svg, video, canvas { max-width: 100%; height: auto; }
+iframe { max-width: 100%; border: 0; }
+button, input, textarea, select { max-width: 100%; font: inherit; }
+table { max-width: 100%; overflow-x: auto; display: block; }
+pre, code { max-width: 100%; overflow-x: auto; }
+@media (max-width: 768px) {
+  header nav, nav[role="navigation"], .nav-container { flex-wrap: wrap; }
+  h1 { font-size: clamp(2rem, 9vw, 4rem); line-height: 1.08; }
+  h2 { font-size: clamp(1.45rem, 6vw, 2.5rem); }
+  .grid { grid-template-columns: 1fr !important; }
+  form { grid-template-columns: 1fr !important; }
+  .desktop-only { display: none !important; }
+  .mobile-full, .w-full { width: 100% !important; }
+  .overflow-x-auto { max-width: 100%; overflow-x: auto; }
+}
+@media (max-width: 480px) {
+  section, main, .container { max-width: 100%; }
+  button, a[role="button"] { min-height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
